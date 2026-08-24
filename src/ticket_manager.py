@@ -65,10 +65,11 @@ def search_ticket(tickets):
             print(f"Description: {ticket['description']}" )
             print("-" * 72)
             found = True
-            break
-        
+            return ticket
+
     if not found:
         print(f"\nTicket ID: {ticket_id} not found.\n")
+        return 
 
 def display_tickets(tickets):
     
@@ -80,7 +81,6 @@ def display_tickets(tickets):
         f"{'Priority  |':<15}"
         f"{'Status    |':<15}"
     )
-
     print("-" * 72)
     if len(tickets) == 0:
         print(f"No tickets available to display.\n")
@@ -99,15 +99,71 @@ def display_tickets(tickets):
 
     return 0
 
+def update_ticket(tickets):
+    ticket = search_ticket(tickets)
+    if ticket:
+        while True:
+            print(f"what would you like to update for ticket ID {ticket['id']}?\n")
+            print(f"1. Owner\n2. Category\n3. Priority\n4. Status\n5. Description\n6. Exit\n")
+
+            option = input("Enter your choice (1-6): ")
+            match option:
+                # owner option
+                case "1":
+                    new_owner = input("Enter the new owner: ")
+                    ticket['owner'] = new_owner
+                # category option
+                case "2":
+                    while True:
+                        new_category = input("Enter the new category (hardware, software, network, account access): ").lower()
+                        if new_category not in categories:
+                            print(f"Invalid category. Please select from the following: {', '.join(categories)}")
+                        else:
+                            ticket['category'] = new_category
+                            break
+                # priority option
+                case "3":
+                    while True:
+                        new_priority = input("Enter new priority level").lower()
+                        if new_priority not in ["low", "medium", "high"]:
+                            print(f"Invalid priority level. Please select from the following: low, medium,  high")
+                        else:
+                            ticket['priority'] = new_priority
+                            break
+                # status option
+                case '4':
+                    while True:
+                        new_status = input("Enter new status of ticket").lower()
+                        if new_status not in ["open", "in progress", "closed"]:
+                            print(f"Invalid status. Please select from the following: open, in progress, closed")
+                        else:
+                            ticket['status'] = new_status
+                            break
+                # description option
+                case '5':
+                    new_description = input("Enter new description. (Type cancel if you don't want to change description):\n")
+                    if new_description == 'cancel':
+                        print(f"Canceling description change")
+                    else:
+                        ticket['description'] = new_description
+                case '6':
+                    print(f"Canceling change\nGoing back to main menu....")
+                    return
+                case _:
+                    print("Invalid option. Please select 1-6.")
+    return
+
+
 def display_menu():
     print(f"Welcome to the Ticket Management System\nSelect an option from the menu below:")
     print(f"1. Create Ticket")
     print(f"2. View Tickets")
     print(f"3. Update Ticket")
     print(f"4. Delete Ticket")
-    print(f"5. Exit")
+    print(f"5. Exit\n")
 
     while True:
+        print(f"************************************************")
         menu_choice = input("Enter your choice (1-5): ")
         if menu_choice == "1":
             #create ticket
@@ -121,6 +177,7 @@ def display_menu():
         elif menu_choice == "3":
             #update ticket
             print(f"\nUpdating a ticket...\n")
+            update_ticket(tickets)
         elif menu_choice == "4":
             #delete ticket
             print(f"\nDeleting a ticket...\n")
