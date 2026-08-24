@@ -1,0 +1,134 @@
+
+tickets = []
+categories = [
+    "hardware",
+    "software",
+    "network",
+    "account access"
+]
+def create_ticket(tickets):
+
+    print(f"please enter the following information to create a new ticket:")
+    user = input("Enter the ticket owner: ")
+    while True:
+        category = input("Enter the ticket category (hardware, software, network, account access): ")
+        if category not in categories:
+            print(f"Invalid category. Please select from the following: {', '.join(categories)}")
+        else:
+            break
+    while True:
+        priority = input("Enter the ticket priority (low, medium, high): ")
+        if priority not in ["low", "medium", "high"]:
+            print(f"Invalid priority. Please select from the following: low, medium, high")
+        else:
+            break
+    while True: 
+        status = input("Enter the ticket status (open, in progress, closed): ")
+        if status not in ["open", "in progress", "closed"]:
+            print(f"Invalid status. Please select from the following: open, in progress, closed")
+        else:
+            break
+    description = input("Enter the ticket description: ")
+
+    new_ticket = {
+        "id": 1001 + len(tickets),
+        "owner": user,
+        "category": category,
+        "priority": priority,
+        "status": status,
+        "description": description
+    }
+
+    tickets.append(new_ticket)
+    print(f"\nTicket {new_ticket['id']} created successfully.\n")
+
+def search_ticket(tickets):
+    found = False
+    ticket_id = input("Enter the ticket ID to search: ")
+    for ticket in tickets:
+        if str(ticket['id']) == ticket_id:
+            print(f"\nTicket found:\n")
+            print(
+                f"{'Ticket ID |':<12}"
+                f"{'Owner     |':<15}"
+                f"{'Category  |':<15}"
+                f"{'Priority  |':<15}"
+                f"{'Status    |':<15}"
+            )
+            print(
+                f"{ticket['id']:<12}"
+                f"{ticket['owner']:<15}"
+                f"{ticket['category']:<15}"
+                f"{ticket['priority']:<15}"
+                f"{ticket['status']:<15}"
+            )
+            print(f"Description: {ticket['description']}" )
+            print("-" * 72)
+            found = True
+            break
+        
+    if not found:
+        print(f"\nTicket ID: {ticket_id} not found.\n")
+
+def display_tickets(tickets):
+    
+    print(
+        f"\n"
+        f"{'Ticket ID |':<12}"
+        f"{'Owner     |':<15}"
+        f"{'Category  |':<15}"
+        f"{'Priority  |':<15}"
+        f"{'Status    |':<15}"
+    )
+
+    print("-" * 72)
+    if len(tickets) == 0:
+        print(f"No tickets available to display.\n")
+        return 0
+        
+    for ticket in tickets:
+        print(
+            f"{ticket['id']:<12}"
+            f"{ticket['owner']:<15}"
+            f"{ticket['category']:<15}"
+            f"{ticket['priority']:<15}"
+            f"{ticket['status']:<15}"
+        )
+        print(f"Description: {ticket['description']}" )
+        print("-" * 72)
+
+    return 0
+
+def display_menu():
+    print(f"Welcome to the Ticket Management System\nSelect an option from the menu below:")
+    print(f"1. Create Ticket")
+    print(f"2. View Tickets")
+    print(f"3. Update Ticket")
+    print(f"4. Delete Ticket")
+    print(f"5. Exit")
+
+    while True:
+        menu_choice = input("Enter your choice (1-5): ")
+        if menu_choice == "1":
+            #create ticket
+            print(f"Creating a new ticket...\n")
+            create_ticket(tickets)
+            
+        elif menu_choice == "2":
+            #view tickets
+            print(f"\nDisplaying all tickets:\n")
+            display_tickets(tickets)
+        elif menu_choice == "3":
+            #update ticket
+            print(f"\nUpdating a ticket...\n")
+        elif menu_choice == "4":
+            #delete ticket
+            print(f"\nDeleting a ticket...\n")
+        elif menu_choice == "5":
+            #exit
+            break
+        else:
+            print(f"\nInvalid choice. Please select a valid option from the menu.\n")
+
+
+display_menu()
