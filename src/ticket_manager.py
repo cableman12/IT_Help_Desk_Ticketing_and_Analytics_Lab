@@ -1,5 +1,6 @@
 
 tickets = []
+ticket_id = 1000
 categories = [
     "hardware",
     "software",
@@ -7,31 +8,31 @@ categories = [
     "account access"
 ]
 def create_ticket(tickets):
-
+    global ticket_id
     print(f"please enter the following information to create a new ticket:")
     user = input("Enter the ticket owner: ")
     while True:
-        category = input("Enter the ticket category (hardware, software, network, account access): ")
+        category = input("Enter the ticket category (hardware, software, network, account access): ").lower()
         if category not in categories:
             print(f"Invalid category. Please select from the following: {', '.join(categories)}")
         else:
             break
     while True:
-        priority = input("Enter the ticket priority (low, medium, high): ")
+        priority = input("Enter the ticket priority (low, medium, high): ").lower()
         if priority not in ["low", "medium", "high"]:
             print(f"Invalid priority. Please select from the following: low, medium, high")
         else:
             break
     while True: 
-        status = input("Enter the ticket status (open, in progress, closed): ")
+        status = input("Enter the ticket status (open, in progress, closed): ").lower()
         if status not in ["open", "in progress", "closed"]:
             print(f"Invalid status. Please select from the following: open, in progress, closed")
         else:
             break
     description = input("Enter the ticket description: ")
-
+    ticket_id+=1
     new_ticket = {
-        "id": 1001 + len(tickets),
+        "id": ticket_id,
         "owner": user,
         "category": category,
         "priority": priority,
@@ -43,7 +44,6 @@ def create_ticket(tickets):
     print(f"\nTicket {new_ticket['id']} created successfully.\n")
 
 def search_ticket(tickets):
-    found = False
     ticket_id = input("Enter the ticket ID to search: ")
     for ticket in tickets:
         if str(ticket['id']) == ticket_id:
@@ -64,15 +64,17 @@ def search_ticket(tickets):
             )
             print(f"Description: {ticket['description']}" )
             print("-" * 72)
-            found = True
             return ticket
 
-    if not found:
-        print(f"\nTicket ID: {ticket_id} not found.\n")
-        return 
+    print(f"\nTicket ID: {ticket_id} not found.\n")
+    return 
 
 def display_tickets(tickets):
-    
+
+    if not tickets:
+        print("\nNo tickets available to display.\n")
+        return
+
     print(
         f"\n"
         f"{'Ticket ID |':<12}"
@@ -153,6 +155,18 @@ def update_ticket(tickets):
                     print("Invalid option. Please select 1-6.")
     return
 
+def delete_ticket(tickets):
+    ticket = search_ticket(tickets)
+    if ticket:
+        print(f"Are you sure you want to delete Ticket #{ticket['id']}? (yes/no)")
+        delete_choice = input().lower()
+        match delete_choice:
+            case 'yes':
+                tickets.remove(ticket)
+                print(f"Deletion of Ticket #{ticket['id']} success")
+            case _:
+                print(f"Deletion of Ticket #{ticket['id']} Canceled")
+    return
 
 def display_menu():
     print(f"Welcome to the Ticket Management System\nSelect an option from the menu below:")
@@ -181,6 +195,7 @@ def display_menu():
         elif menu_choice == "4":
             #delete ticket
             print(f"\nDeleting a ticket...\n")
+            delete_ticket(tickets)
         elif menu_choice == "5":
             #exit
             break
